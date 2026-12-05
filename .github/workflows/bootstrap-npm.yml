@@ -1,4 +1,4 @@
-name: Stage first npm releases
+name: Pack first npm releases
 
 on: workflow_dispatch
 
@@ -9,9 +9,9 @@ concurrency:
   group: npm-first-release
 
 jobs:
-  stage:
+  pack:
     if: github.ref == 'refs/heads/main'
-    name: Stage ${{ matrix.repository }}
+    name: Pack ${{ matrix.repository }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -38,27 +38,31 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-          registry-url: https://registry.npmjs.org
           package-manager-cache: false
-      - run: npm install --global npm@11.15.0
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.4.2'
       - run: bun install --frozen-lockfile
+      - run: npm run build --if-present
       - run: bun run test
       - name: Verify and pack release
-        id: pack
         env:
           RELEASE_REPOSITORY: ${{ matrix.repository }}
         run: |
-          node -e 'const p = require("./package.json"); if (p.private || p.name !== "@brotskyllc/" + process.env.RELEASE_REPOSITORY || p.version !== "0.1.0") process.exit(1)'
-          npm pack --json > package-tarball.json
-          filename="$(node -p 'require("./package-tarball.json")[0].filename')"
-          printf 'path=%s\n' "$filename" >> "$GITHUB_OUTPUT"
-      - name: Stage package for npm approval
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_STAGE_TOKEN }}
-          PACKAGE_TARBALL: ${{ steps.pack.outputs.path }}
-        run: |
-          test -n "$NODE_AUTH_TOKEN" || { echo 'Missing stage-only NPM_STAGE_TOKEN'; exit 1; }
-          npm stage publish "./$PACKAGE_TARBALL" --access public --provenance=false --ignore-scripts
+          node <<'NODE'
+          const { name, version, private: isPrivate } = require('./package.json');
+          const expectedName = `@brotskyllc/${process.env.RELEASE_REPOSITORY}`;
+          if (isPrivate || name !== expectedName || version !== '0.1.0') {
+            throw new Error(`Expected public ${expectedName}@0.1.0, found ${name}@${version}`);
+          }
+          NODE
+          artifact_dir="$RUNNER_TEMP/npm-first-release"
+          mkdir -p "$artifact_dir"
+          npm pack --pack-destination "$artifact_dir"
+          sha256sum "$artifact_dir"/*.tgz
+      - name: Upload npm tarball for first release
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.repository }}-0.1.0
+          path: ${{ runner.temp }}/npm-first-release/*.tgz
+          if-no-files-found: error
