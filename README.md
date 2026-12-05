@@ -1,13 +1,14 @@
-# vercel-deployment-refresh
+# Vercel Deployment Refresh for React apps
+
+`@brotskyllc/vercel-deployment-refresh` detects when the URL of an open React app starts serving a different Vercel deployment and lets users choose when to refresh.
+
+[npm package](https://www.npmjs.com/package/@brotskyllc/vercel-deployment-refresh) · [License](./LICENSE)
 
 <p>
   <a href="https://www.prlane.com/"><img src="https://www.prlane.com/brand/prlane/prlane-symbol-dark.png" alt="" height="24" align="absmiddle"> Proudly uses PRLane</a>
   &nbsp;·&nbsp;
   <a href="https://www.brotskydesigns.com/"><img src="https://www.brotskydesigns.com/apple-touch-icon.png" alt="" height="24" align="absmiddle"> By Brotsky, LLC</a>
 </p>
-
-Prompt users to refresh an open React app when a different Vercel deployment
-is serving its URL. The app stays open until the user chooses Refresh.
 
 ## Used by
 
@@ -132,6 +133,12 @@ bun install --frozen-lockfile
 npm test
 npm pack --dry-run
 ```
+
+## Frequently asked questions
+
+### Can it detect a redeploy of the same Git commit?
+
+Yes, when Vercel’s deployment ID is available. The library prefers deployment identity, so two deployments of the same commit can be distinguished.
 
 ## Releases
 
