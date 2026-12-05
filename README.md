@@ -1,9 +1,25 @@
 # vercel-deployment-refresh
 
+<p>
+  <a href="https://www.prlane.com/"><img src="https://www.prlane.com/brand/prlane/prlane-symbol-dark.png" alt="" height="24" align="absmiddle"> Proudly uses PRLane</a>
+  &nbsp;·&nbsp;
+  <a href="https://www.brotskydesigns.com/"><img src="https://www.brotskydesigns.com/apple-touch-icon.png" alt="" height="24" align="absmiddle"> By Brotsky, LLC</a>
+</p>
+
 Prompt users to refresh an open React app when a different Vercel deployment
 is serving its URL. The app stays open until the user chooses Refresh.
 
-Built for [MyGuardForce](https://www.myguardforce.com) and [PRLane](https://www.prlane.com). Maintained by [Brotsky, LLC](https://www.brotskydesigns.com).
+## Used by
+
+<p>
+  <a href="https://www.myguardforce.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.myguardforce.com/myguardforce-logo-dark.svg"><img src="https://www.myguardforce.com/myguardforce-logo.png" alt="" height="24" align="absmiddle"></picture> MyGuardForce</a>
+  &nbsp;·&nbsp;
+  <a href="https://www.prlane.com/"><img src="https://www.prlane.com/brand/prlane/prlane-symbol-dark.png" alt="" height="24" align="absmiddle"> PRLane</a>
+  &nbsp;·&nbsp;
+  <a href="https://app.mentionmoth.com/"><img src="https://app.mentionmoth.com/apple-touch-icon.png" alt="" height="24" align="absmiddle"> MentionMoth</a>
+</p>
+
+MyGuardForce, PRLane, and MentionMoth run the original deployment refresh notices that informed this package.
 
 ## Install
 
