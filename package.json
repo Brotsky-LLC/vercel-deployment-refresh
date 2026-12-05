@@ -1,6 +1,6 @@
 {
   "name": "@brotskyllc/vercel-deployment-refresh",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A React hook and notice that ask users to refresh when a different Vercel deployment goes live.",
   "author": "Brotsky, LLC",
   "license": "MIT",
